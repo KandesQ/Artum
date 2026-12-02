@@ -6,8 +6,8 @@ ApplicationWindow {
 
     visible: true
     color: "#383838"
-    width: 1474
-    height: 896
+    width: 1200
+    height: 740
 
     // Header
     Header {

@@ -20,6 +20,7 @@ qt_add_qml_module(appArtum
     RESOURCES
         assets/icons/Header/create-picture.svg
         assets/fonts/NotoSans-Bold.ttf assets/fonts/NotoSans-Light.ttf assets/fonts/NotoSans-Medium.ttf assets/fonts/NotoSans-Regular.ttf assets/fonts/NotoSans-SemiBold.ttf
+        assets/fonts/NotoSans-Bold.ttf assets/fonts/NotoSans-Light.ttf assets/fonts/NotoSans-Medium.ttf assets/fonts/NotoSans-Regular.ttf assets/fonts/NotoSans-SemiBold.ttf assets/icons/Header/chevron-down.svg assets/icons/Header/create-picture.svg
 )
 
 # Qt for iOS sets MACOSX_BUNDLE_GUI_IDENTIFIER automatically since Qt 6.1.

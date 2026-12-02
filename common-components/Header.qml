@@ -8,6 +8,13 @@ import QtQuick.Controls.Basic
 Rectangle {
     id: header
 
+    // Instantiate text metrics for language view delegates
+    TextMetrics {
+        id: languageListViewDelegateTextMetrics
+        font.pixelSize: 14
+        font.weight: Font.Medium
+    }
+
     height: 61
     color: "#383838"
 
@@ -102,6 +109,159 @@ Rectangle {
                         font.pixelSize: 14
                         font.weight: Font.Medium
                     }
+                }
+            }
+        }
+
+        // Spacer
+        Item {
+            Layout.fillWidth: true
+        }
+
+        // Language Selector
+        RowLayout {
+
+            Layout.preferredWidth: implicitWidth
+
+            spacing: 16
+
+            Text {
+                text: "Язык интерфейса:"
+
+                color: "#AAAAAA"
+                font.weight: Font.Medium
+                font.pixelSize: 14
+            }
+
+            ComboBox {
+                id: languageList
+
+                leftPadding: 12
+                topPadding: 7
+                bottomPadding: 7
+                rightPadding: languageList.indicator.width + 10 + 12 // indicator width + indicator margin + desired rightPadding
+
+                spacing: 10
+
+                model: ["Русский"]
+
+                currentIndex: 0
+
+                // Styling language switcher area
+                background: Rectangle {
+                    color: "#323232"
+
+                    anchors.bottomMargin: 5
+                    anchors.topMargin: 5
+
+                    anchors.leftMargin: 10
+                    anchors.rightMargin: 10
+
+                    radius: 5
+
+                    border.color: "#4C4C4C"
+                    border.width: 1
+                }
+
+                // Customizing indicator
+                indicator: Image {
+                    source: "../assets/icons/Header/chevron-down.svg"
+
+                    anchors.rightMargin: 12
+
+                    anchors.right: parent.right
+                    anchors.verticalCenter: parent.verticalCenter
+
+                    // Setting icon color
+                    layer.enabled: true
+                    layer.effect: MultiEffect {
+                        colorization: 1.0
+                        colorizationColor: "#AAAAAA"
+                    }
+
+                    rotation: languageList.popup.visible ? 180: 0
+                }
+
+                // Styling switcher text
+                contentItem: Text {
+                    color: "#AAAAAA"
+                    font.pixelSize: 14
+                    font.weight: Font.Medium
+
+                    verticalAlignment: Text.AlignVCenter
+
+                    text: languageList.displayText
+                }
+
+                popup: Popup {
+                    id: languageListPopup
+
+                    y: languageList.height + 4
+                    x: languageList.width - width
+
+                    topPadding: 12
+                    bottomPadding: 12
+                    leftPadding: 10
+                    rightPadding: 10
+
+                    implicitWidth: leftPadding + languageListView.implicitWidth + rightPadding
+
+                    contentItem: ListView {
+                        id: languageListView
+                        spacing: 2
+                        clip: true
+
+                        // To create dependency from delegate sizes, find max delegate size and make it the size of language list view
+                        implicitWidth: {
+                            let maxTextWidth = 0
+
+                            for (let language of languageList.model) {
+                                languageListViewDelegateTextMetrics.text = language
+
+                                let delegateWidth = 15 + languageListViewDelegateTextMetrics.width + 15
+
+                                maxTextWidth = Math.max(maxTextWidth , delegateWidth)
+                            }
+
+                            return maxTextWidth
+                        }
+
+                        implicitHeight: Math.min(contentHeight, 125)
+                        model: languageList.popup.visible ? languageList.delegateModel : null
+                        currentIndex: languageList.highlightedIndex
+                    }
+
+                    background: Rectangle {
+                        color: "#323232"
+                        radius: 10
+                    }
+                }
+
+                delegate: ItemDelegate {
+                    id: delegate
+
+                    required property var model
+                    required property int index
+
+                    topPadding: 7
+                    bottomPadding: 7
+
+                    width: languageListView.width
+
+                    implicitHeight: topPadding + contentItem.implicitHeight + bottomPadding
+
+                    background: Rectangle {
+                        color: delegate.highlighted ? "#464646": "transparent"
+                        radius: 5
+                    }
+
+                    contentItem: Text {
+                        text: delegate.model[languageList.textRole]
+                        font.pixelSize: 14
+                        font.weight: Font.Medium
+                        color: "#AAAAAA"
+                    }
+                    highlighted: languageList.highlightedIndex === index
                 }
             }
         }
