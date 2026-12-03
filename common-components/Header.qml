@@ -49,7 +49,7 @@ Rectangle {
         TabBar {
             id: headerMenuBar
 
-            spacing: 58
+            spacing: 35
 
             Layout.preferredHeight: header.height
 
@@ -108,6 +108,56 @@ Rectangle {
                         color: createPictureTab.checked ? "white" : "#AAAAAA"
                         font.pixelSize: 14
                         font.weight: Font.Medium
+                    }
+                }
+            }
+
+            // Edit picture option
+            TabButton {
+                id: editPictureTab
+
+                anchors.verticalCenter: parent.verticalCenter
+
+                width: implicitWidth
+
+                // Active Option Line
+                background: Rectangle {
+                    width: editPictureTabContent.width
+                    height: 2
+                    radius: 1
+
+                    anchors.horizontalCenter: editPictureTab.horizontalCenter
+                    anchors.top: editPictureTab.bottom
+                    anchors.topMargin: 12
+
+                    color: editPictureTab.checked ? "#9DC5E5": "transparent"
+                }
+
+                contentItem: Row {
+                    id: editPictureTabContent
+
+                    spacing: 12
+
+                    width: implicitWidth
+
+                    anchors.centerIn: editPictureTab
+
+                    Image {
+                        source: "../assets/icons/Header/square-pen.svg"
+
+                        // Setting Icon Color
+                        layer.enabled: true
+                        layer.effect: MultiEffect {
+                            colorization: 1.0
+                            colorizationColor: editPictureTab.checked ? "white": "#AAAAAA"
+                        }
+                    }
+
+                    Text {
+                        text: "Редактирование картины"
+                        font.weight: Font.Medium
+                        font.pixelSize: 14
+                        color: editPictureTab.checked ? "white": "#AAAAAA"
                     }
                 }
             }
